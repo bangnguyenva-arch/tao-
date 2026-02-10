@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Web full combo của tao</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.3);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    z-index: 1000;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+section {
+    padding: 100px 20px;
+    text-align: center;
+}
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+.card {
+    background: white;
+    color: black;
+    width: 260px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+.card:hover {
+    transform: translateY(-10px);
+}
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #ff6b6b;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+button:hover {
+    background: #ff4757;
+}
+.product {
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 15px;
+    width: 250px;
+}
+.price {
+    color: #e84118;
+    font-weight: bold;
+    font-size: 20px;
+}
+footer {
+    padding: 20px;
+    background: rgba(0,0,0,0.3);
+    text-align: center;
+}
+.fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s;
+}
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#profile">Profile</a>
+    <a href="#crush">Crush</a>
+    <a href="#shop">Shop</a>
+    <a href="#contact">Liên hệ</a>
+</nav>
+
+<section id="profile" class="fade">
+    <h1>Tao là ai?</h1>
+    <p>một người siu đẹp trai😎.</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Kỹ năng.💪</h3>
+            <p>thi kết thúc học phần dưới trung bình.</p>
+        </div>
+        <div class="card">
+            <h3>Mục tiêu</h3>
+            <p>trở thành tổng tài premium.</p>
+        </div>
+    </div>
+</section>
+
+<section id="crush" class="fade">
+    <h1>Giới thiệu crush💝</h1>
+    <p>Crush tao xinh, hiền, nhưng seen không rep.</p>
+    <button onclick="alert('nhìu chiên ghê😏')">
+        muốn biết ai thì bấm dô
+    </button>
+</section>
+
+<section id="shop" class="fade">
+    <h1>🛒 Shop vip</h1>
+
+    <div class="cards">
+        <div class="product">
+            <h3>full set make up</h3>
+            <p class="price">199.000đ</p>
+            <button onclick="buy()">Mua liền</button>
+        </div>
+
+        <div class="product">
+            <h3>Tổng tài premium</h3>
+            <p class="price">0đ</p>
+            <button onclick="buy()">Mua liền</button>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="fade">
+    <h1>hotline</h1>
+    <p>nhắn đi, m gọi t ngại🙄</p>
+</section>
+
+<footer>
+    | TỰ NHIÊN BỮA NAY THẤY MÌNH CŨNG ĐẸP TRAI
+</footer>
+
+<script>
+function buy() {
+    alert("Mua mõm thoi,shop giả mà( còn tổng tài thì hàng có sẵn nhe)");
+}
+
+// animation khi scroll
+const faders = document.querySelectorAll('.fade');
+
+window.addEventListener('scroll', () => {
+    const trigger = window.innerHeight * 0.85;
+    faders.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < trigger) {
+            el.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
