@@ -2,7 +2,9 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<title>Web full combo của tao</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>chào cưng</title>
+
 <style>
 * {
     box-sizing: border-box;
@@ -33,7 +35,7 @@ nav a:hover {
     text-decoration: underline;
 }
 section {
-    padding: 100px 20px;
+    padding: 120px 20px;
     text-align: center;
 }
 .cards {
@@ -102,7 +104,7 @@ footer {
     <a href="#profile">Profile</a>
     <a href="#crush">Crush</a>
     <a href="#shop">Shop</a>
-    <a href="#contact">Liên hệ</a>
+    <a href="#contact">Hotline</a>
 </nav>
 
 <section id="profile" class="fade">
@@ -111,7 +113,7 @@ footer {
 
     <div class="cards">
         <div class="card">
-            <h3>Kỹ năng.💪</h3>
+            <h3>Kỹ năng💪</h3>
             <p>thi kết thúc học phần dưới trung bình.</p>
         </div>
         <div class="card">
@@ -158,12 +160,13 @@ footer {
 
 <script>
 function buy() {
-    alert("Mua mõm thoi,shop giả mà( còn tổng tài thì hàng có sẵn nhe)");
+    alert("Mua mõm thoi, shop giả mà 😌");
 }
 
-// animation khi scroll
 const faders = document.querySelectorAll('.fade');
-
+window.addEventListener('load', () => {
+    faders.forEach(el => el.classList.add('show'));
+});
 window.addEventListener('scroll', () => {
     const trigger = window.innerHeight * 0.85;
     faders.forEach(el => {
